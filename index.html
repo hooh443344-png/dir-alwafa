@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b2a">
+<meta name="description" content="درع الوفاء – هم يحمون حدودنا ونحن نحفظ جميلهم">
+<title>درع الوفاء | عمارة بنت حمزة</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark">✦</span><div><strong id="schoolName">عمارة بنت حمزة</strong><small>مبادرة وطنية رقمية</small></div></div>
+  <a class="admin-link" href="/admin.html">لوحة الإدارة</a>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">مبادرة وفاء وانتماء</span>
+    <h1>درع الوفاء</h1>
+    <p class="slogan">«هم يحمون حدودنا… ونحن نحفظ جميلهم»</p>
+    <p class="sub">دروع تكتمل… ووفاء لا ينتهي</p>
+    <p class="intro">مساحة وطنية نعبّر فيها عن امتناننا لجنود الوطن، بالدعاء والشكر ورسائل الوفاء.</p>
+    <a class="primary" href="#participate">أضف بصمة وفاء <span>←</span></a>
+  </div>
+  <div class="shield-wrap">
+    <div class="halo"></div>
+    <svg id="shield" viewBox="0 0 360 400" role="img" aria-label="درع الوفاء ونقاطه">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a5"/><stop offset=".45" stop-color="#d6a83c"/><stop offset="1" stop-color="#8b641b"/></linearGradient>
+        <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#135c42"/><stop offset="1" stop-color="#06291f"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <path d="M180 18 L315 65 L302 235 Q285 322 180 380 Q75 322 58 235 L45 65 Z" fill="url(#gold)" stroke="#ffedaa" stroke-width="5"/>
+      <path d="M180 34 L297 75 L285 230 Q270 306 180 359 Q90 306 75 230 L63 75 Z" fill="url(#green)" stroke="#f4d77f" stroke-width="3"/>
+      <text x="180" y="102" text-anchor="middle" fill="#f9df91" font-size="17" font-weight="bold">درع الوفاء</text>
+      <text x="180" y="147" text-anchor="middle" fill="#fff2bd" font-size="34">✦</text>
+      <g id="gems"></g>
+      <text x="180" y="337" text-anchor="middle" fill="#ffe7a1" font-size="13">بصمات الوفاء</text>
+    </svg>
+    <div class="shield-count"><strong id="currentCount">0</strong><span>/ 120 بصمة</span></div>
+  </div>
+</section>
+
+<section class="stats" aria-label="إحصائيات المبادرة">
+  <div class="stat"><span>إجمالي بصمات الوفاء</span><strong id="total">—</strong></div>
+  <div class="stat"><span>دروع مكتملة</span><strong id="completed">—</strong></div>
+  <div class="stat"><span>الدرع الحالي</span><strong id="shieldNo">—</strong></div>
+  <div class="stat"><span>نسبة الاكتمال</span><strong id="percent">—</strong></div>
+</section>
+<p class="updated" id="updated">جارٍ تحميل الإحصائيات…</p>
+
+<section class="participate panel" id="participate">
+  <div class="section-heading"><span class="eyebrow">كن جزءًا من الأثر</span><h2>أضف بصمة وفاء</h2><p>لا نطلب اسمك أو أي بيانات تعريفية. اختر فئتك وشارك بكلمة طيبة.</p></div>
+  <form id="participationForm">
+    <div class="form-grid">
+      <label>الفئة
+        <select id="category" required>
+          <option value="">اختر الفئة</option><option value="grade4">طلاب الصف الرابع</option><option value="grade5">طلاب الصف الخامس</option><option value="grade6">طلاب الصف السادس</option><option value="teacher">الهيئة التعليمية</option><option value="admin">الهيئة الإدارية</option><option value="parent">ولي أمر</option><option value="patriot">محب للوطن</option>
+        </select>
+      </label>
+      <label id="classWrap" hidden>الشعبة
+        <select id="classroom"><option value="">غير محدد</option><option>أ</option><option>ب</option><option>ج</option><option>د</option></select>
+      </label>
+      <label>نوع المشاركة
+        <select id="kind" required><option value="">اختر نوع المشاركة</option><option value="prayer">دعاء لجنود الوطن</option><option value="thanks">رسالة شكر</option><option value="loyalty">رسالة وفاء</option></select>
+      </label>
+    </div>
+    <div id="suggestions" class="suggestions" hidden><span>اختر عبارة جاهزة أو اكتب رسالتك:</span><div id="suggestionList"></div></div>
+    <label>رسالتك <span class="muted">(180 حرفًا كحد أقصى)</span>
+      <textarea id="message" maxlength="180" rows="3" placeholder="اكتب كلماتك من القلب…" required></textarea>
+    </label>
+    <div class="form-foot"><span id="charCount">0 / 180</span><button class="primary" type="submit" id="sendBtn">اعتماد المشاركة</button></div>
+    <p class="form-note">العبارات الجاهزة تعتمد تلقائيًا، والرسائل الخاصة تُراجع قبل نشرها واحتسابها.</p>
+    <p id="formStatus" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="messages">
+  <div class="section-heading"><span class="eyebrow">رسائل من قلوبنا</span><h2>أحدث بصمات الوفاء</h2></div>
+  <div id="messageList" class="message-grid"><p class="muted">جارٍ تحميل الرسائل…</p></div>
+  <div class="pager"><button id="older" class="secondary">رسائل أقدم</button><button id="newer" class="secondary" disabled>الأحدث</button></div>
+</section>
+<section class="archive panel">
+  <div class="section-heading"><span class="eyebrow">وسام الإنجاز الوطني</span><h2>أرشيف الدروع المكتملة</h2><p>كل درع مكتمل يحفظ أثر 120 بصمة وفاء.</p></div>
+  <div id="archiveList" class="archive-grid"><p class="muted">لا توجد دروع مكتملة حتى الآن.</p></div>
+</section>
+</main>
+<footer><strong>إعداد وتنفيذ: حليمه الشهري</strong><span>المادة: الرياضيات · مدرسة عمارة بنت حمزة</span><small>مبادرة مدرسية مجتمعية مستقلة، ولا تمثل رعاية أو اعتمادًا رسميًا.</small></footer>
+<div class="modal" id="thanksModal" hidden><div class="modal-card"><div class="star">✦</div><h2>شكرًا لك يا سفير الوفاء</h2><p id="thanksText">وصلت بصمتك بنجاح.</p><button class="primary" id="again">أشارك مرة أخرى</button></div></div>
+<script src="/app.js" defer></script>
+</body></html>
